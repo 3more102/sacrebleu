@@ -53,9 +53,8 @@ def _format_score_lines(scores: dict,
                         width: int = 2,
                         multiline: bool = True) -> dict[str, list[str]]:
     """Formats the scores prior to tabulating them."""
-    new_scores = {'System': scores.pop('System')}
+    new_scores = {'System': list(scores['System'])}
     p_val_break_char = '\n' if multiline else ' '
-    is_bootstrap = False
 
     def _color_p_value(p: float):
         msg = f'(p = {p:.4f})'
@@ -64,6 +63,9 @@ def _format_score_lines(scores: dict,
         return msg + '*'
 
     for metric, vals in scores.items():
+        if metric == 'System':
+            continue
+        is_bootstrap = False
         new_vals = []
 
         for result in vals:
