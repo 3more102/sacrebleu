@@ -245,10 +245,13 @@ def sanity_check_lengths(system: Sequence[str],
 def smart_open(file, mode='rt', encoding='utf-8'):
     """Convenience function for reading compressed or plain text files.
     :param file: The file to read.
-    :param mode: The file mode (read, write).
+    :param mode: The text file mode (e.g. 'r' or 'rt', 'w' or 'wt').
     :param encoding: The file encoding.
     """
     if file.endswith('.gz'):
+        # Unlike open(), gzip.open() defaults to binary mode without 't'.
+        if mode in ('r', 'w', 'a', 'x'):
+            mode += 't'
         return gzip.open(file, mode=mode, encoding=encoding, newline="\n")
     return open(file, mode=mode, encoding=encoding, newline="\n")
 
