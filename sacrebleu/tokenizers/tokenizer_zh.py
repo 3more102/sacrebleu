@@ -49,8 +49,8 @@ _UCODE_RANGES = [
     ('\uf900', '\ufa2d'),  # CJK Compatibility Ideographs, release 1.1
     ('\ufa30', '\ufa6a'),  # CJK Compatibility Ideographs, release 3.2
     ('\ufa70', '\ufad9'),  # CJK Compatibility Ideographs, release 4.1
-    ('\u20000', '\u2a6d6'),  # (UTF16) CJK Unified Ideographs Extension B, release 3.1
-    ('\u2f800', '\u2fa1d'),  # (UTF16) CJK Compatibility Supplement, release 3.1
+    ('\U00020000', '\U0002a6d6'),  # CJK Unified Ideographs Extension B, release 3.1
+    ('\U0002f800', '\U0002fa1d'),  # CJK Compatibility Supplement, release 3.1
     ('\uff00', '\uffef'),  # Full width ASCII, full width of English punctuation,
                              # half width Katakana, half wide half width kana, Korean alphabet
     ('\u2e80', '\u2eff'),  # CJK Radicals Supplement
