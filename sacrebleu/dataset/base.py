@@ -52,6 +52,10 @@ class Dataset(metaclass=ABCMeta):
         This can be implemented here in the base class. It should write
         to ~/.sacreleu/DATASET/raw exactly as it does now.
         """
+        if self.md5 and len(self.md5) != len(self.data):
+            raise ValueError(
+                f"Dataset {self.name}: checksum count does not match file count"
+            )
         os.makedirs(self._rawdir, exist_ok=True)
 
         expected_checksums = self.md5 if self.md5 else [None] * len(self.data)
