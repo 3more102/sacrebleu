@@ -6,6 +6,7 @@ from __future__ import annotations
 import os
 import re
 from abc import ABCMeta, abstractmethod
+from contextlib import ExitStack
 
 from ..utils import SACREBLEU_DIR, download_file, smart_open
 
@@ -139,9 +140,9 @@ class Dataset(metaclass=ABCMeta):
         by the dataset.
         """
         all_files = self.get_files(langpair)
-        all_fins = [smart_open(f) for f in all_files]
-
-        yield from zip(*all_fins)
+        with ExitStack() as stack:
+            all_fins = [stack.enter_context(smart_open(f)) for f in all_files]
+            yield from zip(*all_fins)
 
     def source(self, langpair):
         """
@@ -157,9 +158,9 @@ class Dataset(metaclass=ABCMeta):
         Return an iterable over the references.
         """
         ref_files = self.get_reference_files(langpair)
-        ref_fins = [smart_open(f) for f in ref_files]
-
-        yield from zip(*ref_fins)
+        with ExitStack() as stack:
+            ref_fins = [stack.enter_context(smart_open(f)) for f in ref_files]
+            yield from zip(*ref_fins)
 
     def get_source_file(self, langpair):
         all_files = self.get_files(langpair)
