@@ -3,8 +3,8 @@ from unittest.mock import patch
 
 import pytest
 
-from sacrebleu.dataset.plain_text import PlainTextDataset
 from sacrebleu.dataset import base
+from sacrebleu.dataset.plain_text import PlainTextDataset
 
 
 @pytest.mark.parametrize("method", ["references", "__iter__"])
