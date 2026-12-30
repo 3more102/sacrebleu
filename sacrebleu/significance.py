@@ -79,8 +79,8 @@ def _bootstrap_resample(stats: list[list[int | float]],
     # The indices that'll produce all bootstrap resamples at once
     idxs = rng.choice(len(stats), size=(n_samples, len(stats)), replace=True)
 
-    # convert to numpy array. float32 is more efficient
-    stats_np = np.array(stats, dtype='float32')
+    # Preserve sufficient-statistic precision when the resampled counts are large.
+    stats_np = np.array(stats, dtype=np.float64)
 
     # recompute scores for all resamples
     scores = [
@@ -187,7 +187,7 @@ def _paired_ar_test(baseline_info: dict[str, tuple[np.ndarray, Result]],
 
         if n_ar_confidence > 0:
             sacrelogger.info(f' > Performing bootstrap resampling for confidence interval (# resamples: {n_ar_confidence})')
-            sys_stats = np.array(sys_stats, dtype='float32')
+            sys_stats = np.array(sys_stats, dtype=np.float64)
             # recompute scores for all resamples
             sys_scores = np.array([
                 metric._compute_score_from_stats(_s.sum(0)).score for _s in sys_stats[bs_idxs]
@@ -249,8 +249,8 @@ def _paired_bs_test(baseline_info: dict[str, tuple[np.ndarray, Result]],
         sys_score = metric._aggregate_and_compute(sys_stats)
 
         # Convert to numpy arrays for efficient indexing
-        sys_stats = np.array(sys_stats, dtype='float32')
-        bl_stats = np.array(bl_stats, dtype='float32')
+        sys_stats = np.array(sys_stats, dtype=np.float64)
+        bl_stats = np.array(bl_stats, dtype=np.float64)
 
         # original test statistic: absolute difference between baseline and the system
         diff = abs(bl_result.score - sys_score.score)
