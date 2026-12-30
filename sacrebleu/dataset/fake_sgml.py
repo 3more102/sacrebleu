@@ -34,8 +34,7 @@ class FakeSGMLDataset(Dataset):
             for line in fin:
                 if line.startswith("<doc "):
                     match = re.search(rf'{field}="(.*?)"', line)
-                    if match is not None:
-                        value = match.group(1)
+                    value = match.group(1) if match is not None else ""
 
                 elif line.startswith("<seg "):
                     # print the current value once for each field
