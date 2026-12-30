@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from collections import Counter
 from collections.abc import Sequence
+from numbers import Integral
 
 from ..utils import sum_of_lists
 from .base import Metric, Score, Signature
@@ -93,6 +94,11 @@ class CHRF(Metric):
                  references: Sequence[Sequence[str]] | None = None):
         """`CHRF` initializer."""
         super().__init__()
+
+        if (not isinstance(char_order, Integral) or
+                not isinstance(word_order, Integral) or
+                char_order < 0 or word_order < 0 or char_order + word_order == 0):
+            raise ValueError("chrF n-gram orders must be nonnegative integers with at least one positive order")
 
         self.beta = beta
         self.char_order = char_order
